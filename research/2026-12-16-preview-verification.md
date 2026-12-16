@@ -1,0 +1,7 @@
+# 2026-12-16 preview verification
+
+Read OPERATIONS.md, index.html, samples/pet-duo.html and tools/build-preview.mjs. Evaluated the exact builder notice and forbidden-pattern expressions against both current HTML strings in JavaScript: both notices present, neither matched forbidden patterns. Source blob SHAs: index d429985d5e0625376b9eb217e52d284ee47fbfef; sample a047f2577dccb39ff4cad72e014877c6eeee8f4f. These are limited static checks, not a security audit or browser test.
+
+Added tools/prepare-cloudflare.mjs (commit a59046795765fb8f89a4aa9beb2d267576319dba) to generate a local Wrangler configuration from the allowlisted staging directory, verify file hashes and directory entries, and refuse to overwrite an existing preview config. No deployment is performed. Run from repo root with Node, then review output; remove stale generated config only after inspection. Never upload repository root or customer data. Actual Node execution, browser export and Cloudflare account authorization remain unverified.
+
+Official docs consulted 2026-12-16: https://developers.cloudflare.com/workers/static-assets/binding/ (updated Nov 30), https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ (updated Nov 12). Static asset requests are free; dynamic requests subject to plan. Commercial terms and account setup still need confirmation. No orders, payment, external publication or spending initiated. Revenue unknown.
